@@ -114,11 +114,8 @@ def g_chain(rng):
             continue
         sub_n = part_hi - part_lo + 1
         for _ in range(9201 * sub_n // n):
-            i = rng.randrange(part_lo, part_hi + 1)
-            j = rng.randrange(part_lo, part_hi + 1)
-            if abs(i - j) < 2 or abs(i - j) > 50:
-                continue
-            a, b = min(i, j), max(i, j)
+            a = rng.randrange(part_lo, part_hi - 1)
+            b = min(part_hi, a + rng.randint(2, 50))
             mx = max(wt[a:b])
             w = mx if rng.random() < .25 else mx + rng.randrange(1, 2**30)
             extra.append((perm[a], perm[b], w))
